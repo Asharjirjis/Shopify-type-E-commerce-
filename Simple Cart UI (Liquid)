@@ -1,0 +1,20 @@
+<h2>Your Cart 🛒</h2>
+
+{% if cart.item_count > 0 %}
+  <ul>
+    {% for item in cart.items %}
+      <li>
+        {{ item.product.title }} - ₹{{ item.final_price | money_without_currency }}
+      </li>
+    {% endfor %}
+  </ul>
+
+  <h3>Total: ₹{{ cart.total_price | money_without_currency }}</h3>
+
+  <a href="/checkout">
+    <button>Checkout</button>
+  </a>
+
+{% else %}
+  <p>Cart is empty</p>
+{% endif %}
