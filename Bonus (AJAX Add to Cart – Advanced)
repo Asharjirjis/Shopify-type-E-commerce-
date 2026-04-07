@@ -1,0 +1,16 @@
+document.querySelectorAll("form").forEach(form => {
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let formData = new FormData(this);
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+      alert("Added to cart ✅");
+    });
+  });
+});
